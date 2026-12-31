@@ -1,0 +1,26 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+model Catalog {
+  id Int @id
+  revision Int @default(0)
+  content Json
+  updatedAt DateTime @updatedAt
+}
+model Change {
+  revision Int @id
+  actor String
+  summary String
+  previous Json
+  createdAt DateTime @default(now())
+}
+model Admin {
+  email String @id
+  hash String
+  failures Int @default(0)
+  lockedUntil DateTime?
+}

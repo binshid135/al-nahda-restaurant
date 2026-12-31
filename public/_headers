@@ -1,0 +1,8 @@
+/
+  Cache-Control: public, max-age=0, must-revalidate
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+/menu/*
+  Cache-Control: public, max-age=0, must-revalidate
+/photo-credits*
+  Cache-Control: public, max-age=0, must-revalidate
