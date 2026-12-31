@@ -7,7 +7,7 @@ export async function generateMetadata({ params }) {
   const c = data.categories.find((c) => c.slug === slug);
   if (!c) return {};
   const title = c.name + " | Al Nahda Restaurant Sharjah";
-  const canonical = "/menu/" + c.slug + "/";
+  const canonical = "/menu/" + c.slug;
   return {
     title,
     description: c.desc,

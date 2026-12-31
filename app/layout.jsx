@@ -1,6 +1,6 @@
 import data from "../data/menu.json";
 export const metadata = {
-  metadataBase: new URL(process.env.SITE_URL || data.domain),
+  metadataBase: new URL(data.domain),
   title: data.title,
   description: data.desc,
   alternates: { canonical: "/" },
