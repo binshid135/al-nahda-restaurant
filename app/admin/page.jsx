@@ -8,7 +8,8 @@ export default async function Admin() {
   const row = await read();
   async function logout() {
     "use server";
-    await signOut({ redirectTo: "/admin/login" });
+    await signOut({ redirect: false });
+    redirect("/admin/login");
   }
   return (
     <Dashboard

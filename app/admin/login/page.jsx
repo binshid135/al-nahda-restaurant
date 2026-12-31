@@ -1,20 +1,26 @@
 import { signIn, auth } from "../../../auth";
 import { AuthError } from "next-auth";
 import { redirect } from "next/navigation";
+import { local } from "../../../lib/store";
+import PasswordField from "./PasswordField";
 export default async function Login({ searchParams }) {
   if (await auth()) redirect("/admin");
+  const { failed } = await searchParams;
   async function login(form) {
     "use server";
     try {
       await signIn("credentials", {
         email: form.get("email"),
         password: form.get("password"),
-        redirectTo: "/admin",
+        redirect: false,
       });
     } catch (e) {
       if (!(e instanceof AuthError)) throw e;
-      redirect("/admin/login?failed=1");
+      redirect(e.type === "CredentialsSignin"
+        ? "/admin/login?failed=credentials"
+        : "/admin/login?failed=service");
     }
+    redirect("/admin");
   }
   return (
     <main className="login">
@@ -25,18 +31,14 @@ export default async function Login({ searchParams }) {
           Email
           <input type="email" name="email" required autoComplete="username" />
         </label>
-        <label>
-          Password
-          <input
-            type="password"
-            name="password"
-            required
-            autoComplete="current-password"
-          />
-        </label>
-        {(await searchParams).failed && (
-          <p role="alert">
-            Sign-in failed. Check your details or try again later.
+        <PasswordField />
+        {failed && (
+          <p className="error" role="alert">
+            {failed === "service"
+              ? "Sign-in is unavailable. Check the server logs for details."
+              : local
+                ? "Email or password didn't match. Use ADMIN_EMAIL and ADMIN_PASSWORD from .env.local, without the surrounding quotes. The values in .env.example are samples."
+                : "Email or password didn't match, or the account is temporarily locked."}
           </p>
         )}
         <button className="primary">Sign in</button>{" "}
