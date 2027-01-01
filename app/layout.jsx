@@ -1,14 +1,19 @@
 import data from "../data/menu.json";
+import { homeSeo } from "../lib/seo.mjs";
 export const metadata = {
   metadataBase: new URL(data.domain),
-  title: data.title,
-  description: data.desc,
+  title: homeSeo.title,
+  description: homeSeo.description,
   alternates: { canonical: "/" },
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large" },
+  },
   openGraph: {
     type: "website",
-    title: data.title,
-    description: data.desc,
+    title: homeSeo.title,
+    description: homeSeo.description,
     url: "/",
     siteName: "Al Nahda Restaurant",
     images: [
@@ -20,8 +25,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: data.title,
-    description: data.desc,
+    title: homeSeo.title,
+    description: homeSeo.description,
     images: ["/assets/hero-source.webp"],
   },
   icons: { icon: "/assets/favicon.svg" },

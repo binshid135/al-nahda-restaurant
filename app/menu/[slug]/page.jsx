@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { published } from "../../../lib/public";
+import { breadcrumbMarkup, menuCategoryPath } from "../../../lib/seo.mjs";
 export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }) {
   const data = await published();
@@ -7,12 +8,14 @@ export async function generateMetadata({ params }) {
   const c = data.categories.find((c) => c.slug === slug);
   if (!c) return {};
   const title = c.name + " | Al Nahda Restaurant Sharjah";
-  const canonical = "/menu/" + c.slug;
+  const canonical = menuCategoryPath(c.slug);
   return {
     title,
     description: c.desc,
     alternates: { canonical },
     openGraph: {
+      type: "website",
+      siteName: "Al Nahda Restaurant",
       title,
       description: c.desc,
       url: canonical,
@@ -66,7 +69,7 @@ export default async function CategoryPage({ params }) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(c.schema).replace(/</g, "\\u003c"),
+          __html: JSON.stringify([c.schema, breadcrumbMarkup(data.schema.url, c)]).replace(/</g, "\\u003c"),
         }}
       />
       <header className="category-header">
@@ -103,7 +106,7 @@ export default async function CategoryPage({ params }) {
           {data.categories.map((x) => (
             <a
               key={x.slug}
-              href={"/menu/" + x.slug + "/"}
+              href={menuCategoryPath(x.slug)}
               aria-current={x.slug === slug ? "page" : undefined}
             >
               {x.short}

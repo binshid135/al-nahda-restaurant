@@ -2,6 +2,7 @@
 import homeHTML from "../data/home-body.json";
 import MenuInteractions from "./MenuInteractions";
 import { published } from "../lib/public";
+import { menuCategoryPath, websiteMarkup } from "../lib/seo.mjs";
 export const dynamic = "force-dynamic";
 export default async function Home() {
   const { schema, settings, client, categories, banner } = await published();
@@ -30,6 +31,7 @@ export default async function Home() {
       card.remove();
       return;
     }
+    card.attr("href", menuCategoryPath(c.slug));
     card.find("img").attr("src", c.cover);
     card.find("strong").text(c.short);
     card.find("small").text(c.count + " menu options");
@@ -59,7 +61,7 @@ export default async function Home() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
+          __html: JSON.stringify([schema, websiteMarkup(schema.url, schema)]).replace(/</g, "\\u003c"),
         }}
       />
       <div
