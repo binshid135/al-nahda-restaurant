@@ -1,30 +1,30 @@
 import { notFound } from "next/navigation";
 import { published } from "../../../lib/public";
-import { breadcrumbMarkup, menuCategoryPath } from "../../../lib/seo.mjs";
+import { breadcrumbMarkup, categoryPageMarkup, categorySeo, menuCategoryPath } from "../../../lib/seo.mjs";
 export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }) {
   const data = await published();
   const { slug } = await params;
   const c = data.categories.find((c) => c.slug === slug);
   if (!c) return {};
-  const title = c.name + " | Al Nahda Restaurant Sharjah";
+  const { title, description } = categorySeo(c);
   const canonical = menuCategoryPath(c.slug);
   return {
     title,
-    description: c.desc,
+    description,
     alternates: { canonical },
     openGraph: {
       type: "website",
       siteName: "Al Nahda Restaurant",
       title,
-      description: c.desc,
+      description,
       url: canonical,
       images: [{ url: c.cover, alt: c.short }],
     },
     twitter: {
       card: "summary_large_image",
       title,
-      description: c.desc,
+      description,
       images: [c.cover],
     },
   };
@@ -69,7 +69,7 @@ export default async function CategoryPage({ params }) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify([c.schema, breadcrumbMarkup(data.schema.url, c)]).replace(/</g, "\\u003c"),
+          __html: JSON.stringify([c.schema, breadcrumbMarkup(data.schema.url, c), categoryPageMarkup(data.schema.url, c, data.schema)]).replace(/</g, "\\u003c"),
         }}
       />
       <header className="category-header">
@@ -93,8 +93,9 @@ export default async function CategoryPage({ params }) {
         <section className="category-hero">
           <div>
             <p className="eyebrow">AL NAHDA RESTAURANT · SHARJAH</p>
-            <h1>{c.name}</h1>
+            <h1>{c.name} in Al Nahda, Sharjah</h1>
             <p>{c.desc}</p>
+            <p>Visit Al Nahda Restaurant at {data.settings.address}, or view our complete menu for takeaway and delivery options.</p>
             <p>{c.count} menu options · Dine-in prices in AED</p>
             <a className="button primary" href="/#menu">
               Choose dishes &amp; order

@@ -12,6 +12,7 @@ export const metadata = {
   },
   openGraph: {
     type: "website",
+    locale: "en_AE",
     title: homeSeo.title,
     description: homeSeo.description,
     url: "/",
@@ -29,7 +30,6 @@ export const metadata = {
     description: homeSeo.description,
     images: ["/assets/hero-source.webp"],
   },
-  icons: { icon: "/assets/favicon.svg" },
   verification: {
     google: "Mw7kT6qpsKcCiy6Zmf7FHn1zzfqcTcwEu4zqTeFWyNk",
     other: { "msvalidate.01": "0DD87FC006967BE12571C37AD1A62CBD" },

@@ -18,6 +18,12 @@ export default async function Home() {
   $("[data-i=address]").text(settings.address);
   $("#categories,#categorySelect,#featuredDishes,#menuItems").empty();
   $("#resultCount").text(client.items.length + " menu options");
+  // Keep location and food categories visible in the server-rendered content.
+  $("#browse-heading").text("Explore Kerala and South Indian food in Al Nahda");
+  $(".browse-menu .section-head p").text(
+    "Browse our Sharjah restaurant menu for Malabar biryani, Kerala breakfast, porotta and curries, rice meals, seafood, snacks and drinks. See dine-in prices and order options."
+  );
+  $(".browse-menu .menu-link").text("All " + client.items.length + " menu options");
   $("#signature").attr(
     "hidden",
     client.items.some((i) => i.featured) ? null : "hidden",
